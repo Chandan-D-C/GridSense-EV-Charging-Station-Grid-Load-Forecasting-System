@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}About — GridSense{% endblock %}
+{% block content %}
+
+<section style="padding: 80px 0 40px;">
+  <div class="container">
+    <p class="section-tag animate-in">About GridSense</p>
+    <h1 class="section-title animate-in">Mission, Team &amp; Technology</h1>
+    <p class="section-sub animate-in">We are building the intelligence layer for tomorrow's EV infrastructure — making grid overload a thing of the past through deep learning forecasting.</p>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section style="padding: 40px 0 60px;">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+      <div class="glass-card animate-in" style="border-top: 3px solid var(--cyan);">
+        <div style="font-size:2rem; margin-bottom:16px;">🎯</div>
+        <h3 class="feature-title" style="font-size:1.2rem; margin-bottom:12px;">Our Mission</h3>
+        <p class="feature-desc">To eliminate EV-induced grid failures through precise, AI-powered 24-hour load forecasting — enabling a seamless transition to electric mobility without compromising grid stability.</p>
+      </div>
+      <div class="glass-card animate-in" style="border-top: 3px solid var(--green);">
+        <div style="font-size:2rem; margin-bottom:16px;">🌐</div>
+        <h3 class="feature-title" style="font-size:1.2rem; margin-bottom:12px;">Our Vision</h3>
+        <p class="feature-desc">A world where every charging station is a smart grid node — aware of its future load, communicating with the grid, and contributing to a balanced, resilient energy ecosystem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section style="padding: 40px 0 60px; border-top: 1px solid var(--card-border);">
+  <div class="container">
+    <p class="section-tag animate-in">The Team</p>
+    <h2 class="section-title animate-in">Built by Specialists</h2>
+    <div class="team-grid" style="margin-top: 40px;">
+      <div class="team-card animate-in">
+        <div class="team-avatar">🧠</div>
+        <div class="team-name">ML Engineer</div>
+        <div class="team-role">TFT Model Architect</div>
+        <p class="feature-desc" style="margin-top:12px; font-size:0.82rem;">Designs and trains the Temporal Fusion Transformer. Handles model fine-tuning, hyperparameter search, and quantile loss optimization.</p>
+      </div>
+      <div class="team-card animate-in">
+        <div class="team-avatar">🗄</div>
+        <div class="team-name">Data Engineer</div>
+        <div class="team-role">Pipeline Architect</div>
+        <p class="feature-desc" style="margin-top:12px; font-size:0.82rem;">Builds and maintains the ingestion pipelines for weather APIs, traffic data feeds, and historical charging session records.</p>
+      </div>
+      <div class="team-card animate-in">
+        <div class="team-avatar">⚡</div>
+        <div class="team-name">EV Domain Expert</div>
+        <div class="team-role">Grid & EV Specialist</div>
+        <p class="feature-desc" style="margin-top:12px; font-size:0.82rem;">Provides domain knowledge on EV charging behavior, grid capacity constraints, and regulatory requirements for energy forecasting.</p>
+      </div>
+      <div class="team-card animate-in">
+        <div class="team-avatar">🖥</div>
+        <div class="team-name">Full-Stack Dev</div>
+        <div class="team-role">Platform Engineer</div>
+        <p class="feature-desc" style="margin-top:12px; font-size:0.82rem;">Builds the GridSense web platform — from Flask API to the interactive dashboard front-end and real-time forecast delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section style="padding: 40px 0 60px; border-top: 1px solid var(--card-border);">
+  <div class="container">
+    <p class="section-tag animate-in">Technology Stack</p>
+    <h2 class="section-title animate-in">Powered By</h2>
+    <div style="margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+      <div class="glass-card animate-in">
+        <h3 class="feature-title" style="margin-bottom:16px; color: var(--cyan);">🤖 AI / ML</h3>
+        <div class="tech-pills">
+          <span class="tech-pill">Temporal Fusion Transformer</span>
+          <span class="tech-pill">PyTorch Forecasting</span>
+          <span class="tech-pill">scikit-learn</span>
+          <span class="tech-pill">Pandas</span>
+          <span class="tech-pill">NumPy</span>
+          <span class="tech-pill">Optuna (HPO)</span>
+        </div>
+      </div>
+      <div class="glass-card animate-in">
+        <h3 class="feature-title" style="margin-bottom:16px; color: var(--cyan);">🌐 Data Sources</h3>
+        <div class="tech-pills">
+          <span class="tech-pill">OpenWeatherMap API</span>
+          <span class="tech-pill">Google Maps Traffic API</span>
+          <span class="tech-pill">TomTom Traffic API</span>
+          <span class="tech-pill">Historical OCPP Data</span>
+        </div>
+      </div>
+      <div class="glass-card animate-in">
+        <h3 class="feature-title" style="margin-bottom:16px; color: var(--cyan);">🖥 Backend</h3>
+        <div class="tech-pills">
+          <span class="tech-pill">Python 3.11</span>
+          <span class="tech-pill">Flask</span>
+          <span class="tech-pill">SQLite / PostgreSQL</span>
+          <span class="tech-pill">REST API</span>
+          <span class="tech-pill">Celery (async tasks)</span>
+        </div>
+      </div>
+      <div class="glass-card animate-in">
+        <h3 class="feature-title" style="margin-bottom:16px; color: var(--cyan);">🎨 Frontend</h3>
+        <div class="tech-pills">
+          <span class="tech-pill">HTML5 / CSS3</span>
+          <span class="tech-pill">Vanilla JavaScript</span>
+          <span class="tech-pill">Chart.js</span>
+          <span class="tech-pill">Orbitron / Syne Fonts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM WE SOLVE -->
+<section style="padding: 60px 0 80px; background: rgba(0,245,255,0.02); border-top: 1px solid var(--card-border);">
+  <div class="container">
+    <p class="section-tag animate-in">The Problem We Solve</p>
+    <h2 class="section-title animate-in">EV Grid Overload Is Real</h2>
+    <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 20px;">
+      <div class="glass-card animate-in">
+        <div style="font-size:2.5rem; margin-bottom:12px;">📈</div>
+        <div class="feature-title">Explosive EV Growth</div>
+        <p class="feature-desc">Global EV fleet is projected to exceed 300M vehicles by 2030, creating massive, concentrated charging demand at peak hours.</p>
+      </div>
+      <div class="glass-card animate-in">
+        <div style="font-size:2.5rem; margin-bottom:12px;">⚡</div>
+        <div class="feature-title">Grid Instability</div>
+        <p class="feature-desc">Unplanned charging surges can cause local transformer overloads, voltage fluctuations, and cascading failures in distribution networks.</p>
+      </div>
+      <div class="glass-card animate-in">
+        <div style="font-size:2.5rem; margin-bottom:12px;">💸</div>
+        <div class="feature-title">High Peak Tariffs</div>
+        <p class="feature-desc">Without demand forecasting, charging operators face punitive peak-demand charges that significantly erode profitability.</p>
+      </div>
+      <div class="glass-card animate-in">
+        <div style="font-size:2.5rem; margin-bottom:12px;">🔮</div>
+        <div class="feature-title">Our Solution</div>
+        <p class="feature-desc">GridSense provides 24h-ahead load forecasts at per-hub granularity, giving operators the lead time to pre-position energy reserves and flatten the demand curve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

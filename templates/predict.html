@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% block title %}Predict — GridSense{% endblock %}
+{% block content %}
+
+<div class="predict-layout">
+  <div style="text-align:center; margin-bottom:40px;">
+    <p class="section-tag">AI Forecasting</p>
+    <h1 class="section-title animate-in">Run a Load Prediction</h1>
+    <p class="section-sub animate-in" style="margin: 0 auto;">Enter your charging hub parameters below and our TFT model will generate a 24-hour electrical load forecast.</p>
+  </div>
+
+  <div class="predict-form animate-in">
+    <form id="predictForm" onsubmit="submitForecast(event)" novalidate>
+      <div class="form-grid">
+
+        <!-- Location -->
+        <div class="form-group" id="fg-location">
+          <label class="form-label">📍 Charging Hub Location</label>
+          <div class="input-with-icon">
+            <span class="input-icon">📌</span>
+            <input type="text" class="form-input" id="inp-location" placeholder="e.g. Whitefield EV Hub, Bangalore" />
+          </div>
+          <div class="form-error" id="err-location">Please enter a hub location.</div>
+        </div>
+
+        <!-- Date Range -->
+        <div class="form-group" id="fg-date">
+          <label class="form-label">📅 Forecast Date</label>
+          <input type="date" class="form-input" id="inp-date" />
+          <div class="form-error" id="err-date">Please select a date.</div>
+        </div>
+
+        <!-- Time Range -->
+        <div class="form-group" id="fg-time">
+          <label class="form-label">⏰ Start Time</label>
+          <input type="time" class="form-input" id="inp-time" value="00:00"/>
+          <div class="form-error" id="err-time">Please select a time.</div>
+        </div>
+
+        <!-- Ports -->
+        <div class="form-group" id="fg-ports">
+          <label class="form-label">🔌 Number of Charging Ports</label>
+          <input type="number" class="form-input" id="inp-ports" min="1" max="100" placeholder="e.g. 20"/>
+          <div class="form-error" id="err-ports">Please enter 1–100 ports.</div>
+        </div>
+
+        <!-- Weather -->
+        <div class="form-group" id="fg-weather">
+          <label class="form-label">🌦 Expected Weather</label>
+          <select class="form-select" id="inp-weather">
+            <option value="">— Select weather —</option>
+            <option value="sunny">☀ Sunny</option>
+            <option value="cloudy">⛅ Cloudy</option>
+            <option value="rainy">🌧 Rainy</option>
+          </select>
+          <div class="form-error" id="err-weather">Please select a weather condition.</div>
+        </div>
+
+        <!-- Traffic (full width) -->
+        <div class="form-group" id="fg-traffic" style="grid-column: 1 / -1;">
+          <label class="form-label">🚦 Expected Traffic Level — <span id="trafficDisplay" style="color:var(--cyan);">Medium (50%)</span></label>
+          <div class="slider-wrap" style="padding: 8px 0;">
+            <input type="range" min="0" max="100" value="50" class="range-slider" id="inp-traffic" oninput="updateTraffic(this.value)"/>
+            <div class="slider-labels">
+              <span class="slider-val">🟢 Low</span>
+              <span class="slider-val">🟡 Medium</span>
+              <span class="slider-val">🔴 High</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 30px; display:flex; justify-content:center;">
+        <button type="submit" class="btn-primary" id="submitBtn" style="padding: 16px 48px; font-size:1rem; min-width:240px;">
+          <span class="btn-text">🔮 Generate Forecast</span>
+          <span class="spinner" style="display:none;width:16px;height:16px;border:2px solid rgba(0,0,0,0.3);border-top-color:#000;border-radius:50%;animation:spin 0.8s linear infinite;"></span>
+        </button>
+      </div>
+    </form>
+
+    <!-- RESULT PANEL -->
+    <div class="result-panel" id="resultPanel">
+      <div class="result-header">
+        <div class="result-title">✅ Forecast Results</div>
+        <span id="resultStatus" class="status-badge status-normal">● Normal</span>
+      </div>
+
+      <div style="background: rgba(0,245,255,0.04); border: 1px solid rgba(0,245,255,0.15); border-radius:10px; padding:20px; margin-bottom:24px;">
+        <div style="display:flex; flex-wrap:wrap; gap:16px; font-size:0.85rem; color:var(--muted);">
+          <span>📍 <strong id="res-loc" style="color:var(--white);">—</strong></span>
+          <span>📅 <strong id="res-date" style="color:var(--white);">—</strong></span>
+          <span>🌦 <strong id="res-weather" style="color:var(--white);">—</strong></span>
+          <span>🚦 <strong id="res-traffic" style="color:var(--white);">—</strong></span>
+          <span>🔌 <strong id="res-ports" style="color:var(--white);">—</strong></span>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="metric-card">
+          <span class="metric-val" id="res-peak">—</span>
+          <span class="metric-label">Peak Load Time</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-val" id="res-kwh">—</span>
+          <span class="metric-label">Max kWh</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-val" id="res-conf">—</span>
+          <span class="metric-label">Confidence</span>
+        </div>
+      </div>
+
+      <div style="margin-top:24px; padding:16px; background:rgba(57,255,20,0.05); border:1px solid rgba(57,255,20,0.2); border-radius:10px;">
+        <p style="font-size:0.9rem; color:var(--muted); line-height:1.7;" id="res-summary">—</p>
+      </div>
+
+      <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <a href="/dashboard" class="btn-outline">📊 Full Dashboard</a>
+        <button onclick="dlPredCSV()" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:8px;font-size:0.8rem;font-family:var(--font-display);font-weight:600;cursor:pointer;background:rgba(57,255,20,0.1);color:#39FF14;border:1px solid rgba(57,255,20,0.3);transition:all 0.25s;" onmouseover="this.style.background='rgba(57,255,20,0.2)'" onmouseout="this.style.background='rgba(57,255,20,0.1)'">📄 CSV</button>
+        <button onclick="dlPredJSON()" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:8px;font-size:0.8rem;font-family:var(--font-display);font-weight:600;cursor:pointer;background:rgba(0,245,255,0.1);color:#00F5FF;border:1px solid rgba(0,245,255,0.3);transition:all 0.25s;" onmouseover="this.style.background='rgba(0,245,255,0.2)'" onmouseout="this.style.background='rgba(0,245,255,0.1)'">📦 JSON</button>
+        <button onclick="dlPredReport()" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:8px;font-size:0.8rem;font-family:var(--font-display);font-weight:600;cursor:pointer;background:rgba(180,100,255,0.1);color:#b464ff;border:1px solid rgba(180,100,255,0.3);transition:all 0.25s;" onmouseover="this.style.background='rgba(180,100,255,0.2)'" onmouseout="this.style.background='rgba(180,100,255,0.1)'">📑 Report</button>
+        <button class="btn-outline" onclick="document.getElementById('resultPanel').classList.remove('show')">✕ Clear</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Set today's date
+document.getElementById('inp-date').value = new Date().toISOString().split('T')[0];
+
+function updateTraffic(val) {
+  const labels = {0:'Low (0%)', 25:'Low-Med (25%)', 50:'Medium (50%)', 75:'Med-High (75%)', 100:'High (100%)'};
+  const closest = [0,25,50,75,100].reduce((a,b) => Math.abs(b-val)<Math.abs(a-val)?b:a);
+  document.getElementById('trafficDisplay').textContent = labels[closest] || val+'%';
+}
+
+function validate() {
+  const fields = [
+    { id:'location', val: document.getElementById('inp-location').value.trim(), check: v => v.length >= 3 },
+    { id:'date', val: document.getElementById('inp-date').value, check: v => !!v },
+    { id:'time', val: document.getElementById('inp-time').value, check: v => !!v },
+    { id:'ports', val: document.getElementById('inp-ports').value, check: v => v && +v >= 1 && +v <= 100 },
+    { id:'weather', val: document.getElementById('inp-weather').value, check: v => !!v },
+  ];
+  let valid = true;
+  fields.forEach(f => {
+    const fg = document.getElementById('fg-'+f.id);
+    if (!f.check(f.val)) {
+      fg.classList.add('field-error'); valid = false;
+    } else {
+      fg.classList.remove('field-error');
+    }
+  });
+  return valid;
+}
+
+async function submitForecast(e) {
+  e.preventDefault();
+  if (!validate()) return;
+
+  const btn = document.getElementById('submitBtn');
+  btn.querySelector('.btn-text').style.display = 'none';
+  btn.querySelector('.spinner').style.display = 'inline-block';
+  btn.disabled = true;
+
+  const payload = {
+    location: document.getElementById('inp-location').value,
+    weather: document.getElementById('inp-weather').value,
+    traffic: document.getElementById('inp-traffic').value,
+    ports: document.getElementById('inp-ports').value || 10
+  };
+
+  try {
+    const res = await fetch('/api/forecast', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    showResult(data, payload);
+  } catch(err) {
+    alert('Error connecting to forecast API. Please try again.');
+  } finally {
+    btn.querySelector('.btn-text').style.display = 'inline';
+    btn.querySelector('.spinner').style.display = 'none';
+    btn.disabled = false;
+  }
+}
+
+function showResult(data, payload) {
+  document.getElementById('res-loc').textContent = payload.location;
+  document.getElementById('res-date').textContent = document.getElementById('inp-date').value;
+  document.getElementById('res-weather').textContent = payload.weather;
+  document.getElementById('res-traffic').textContent = payload.traffic + '%';
+  document.getElementById('res-ports').textContent = payload.ports + ' ports';
+  document.getElementById('res-peak').textContent = data.peak_time;
+  document.getElementById('res-kwh').textContent = data.max_kwh + ' kWh';
+  document.getElementById('res-conf').textContent = data.confidence + '%';
+  const badge = document.getElementById('resultStatus');
+  badge.className = 'status-badge status-' + data.status;
+  badge.textContent = '● ' + data.status.charAt(0).toUpperCase() + data.status.slice(1);
+  const summary = `The TFT model predicts a peak electrical load of ${data.max_kwh} kWh at ${data.peak_time} for ${payload.location}. Given ${payload.weather} conditions and ${payload.traffic}% traffic intensity, the grid demand is classified as ${data.status.toUpperCase()}. Model confidence: ${data.confidence}%. Consider pre-positioning reserves before ${data.peak_time} to avoid overload conditions.`;
+  document.getElementById('res-summary').textContent = summary;
+  window._pd = data; window._pp = payload; window._pdate = document.getElementById('inp-date').value;
+  const panel = document.getElementById('resultPanel');
+  panel.classList.add('show');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function _sv(href,name){const a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);}
+function _pfn(ext){return 'gridsense_'+(window._pp?.location||'hub').replace(/[^a-z0-9]/gi,'_')+'_'+(window._pdate||'forecast')+'.'+ext;}
+
+function dlPredCSV(){
+  if(!window._pd){alert('Run a forecast first.');return;}
+  const d=window._pd;
+  const rows=[['Hour','Predicted_kWh','Actual_kWh','Status']];
+  d.hours.forEach((h,i)=>{const p=d.predicted[i];rows.push([h,p,d.actual[i],p>70?'Critical':p>50?'High':'Normal']);});
+  _sv('data:text/csv;charset=utf-8,'+encodeURIComponent(rows.map(r=>r.join(',')).join('\n')),_pfn('csv'));
+}
+
+function dlPredJSON(){
+  if(!window._pd){alert('Run a forecast first.');return;}
+  const d=window._pd,p=window._pp;
+  const out={generated_at:new Date().toISOString(),location:p.location,weather:p.weather,traffic_pct:p.traffic,ports:p.ports,forecast_date:window._pdate,model:'TFT',summary:{peak_time:d.peak_time,max_kwh:d.max_kwh,confidence_pct:d.confidence,status:d.status},hourly:d.hours.map((h,i)=>({hour:h,predicted_kwh:d.predicted[i],actual_kwh:d.actual[i]}))};
+  _sv('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(out,null,2)),_pfn('json'));
+}
+
+function dlPredReport(){
+  if(!window._pd){alert('Run a forecast first.');return;}
+  const d=window._pd,p=window._pp;
+  const rec=d.status==='critical'?'URGENT — Alert grid operators. Pre-position reserves before '+d.peak_time:d.status==='high'?'CAUTION — Monitor closely. Load balance before '+d.peak_time:'Normal load. No immediate action required.';
+  const lines=['GridSense AI Forecast Report','Generated: '+new Date().toLocaleString(),'Location: '+p.location,'Date: '+window._pdate,'Weather: '+p.weather,'Traffic: '+p.traffic+'%','Ports: '+p.ports,'','--- RESULTS ---','Peak Time: '+d.peak_time,'Max kWh: '+d.max_kwh,'Confidence: '+d.confidence+'%','Status: '+d.status.toUpperCase(),'','--- RECOMMENDATION ---',rec,'','--- HOURLY DATA ---','Hour, Predicted, Actual, Status',...d.hours.map((h,i)=>{const pr=d.predicted[i];return h+', '+pr+', '+d.actual[i]+', '+(pr>70?'Critical':pr>50?'High':'Normal');}),'','GridSense © 2026 — TFT Deep Learning'];
+  _sv('data:text/plain;charset=utf-8,'+encodeURIComponent(lines.join('\n')),_pfn('txt'));
+}
+</script>
+{% endblock %}

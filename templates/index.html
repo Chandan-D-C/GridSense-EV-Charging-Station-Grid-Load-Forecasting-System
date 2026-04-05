@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Home — GridSense{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <canvas id="particleCanvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Live Forecasting System · Category 3: Predictive Control
+    </div>
+    <h1 class="hero-title">
+      <span class="line1">Predict the Grid.</span>
+      <span class="line2">Power the Future.</span>
+    </h1>
+    <p class="hero-sub">
+      An AI-powered deep time-series forecasting platform using Temporal Fusion Transformers to predict EV charging hub electrical load 24 hours in advance — trained on real traffic & weather signals.
+    </p>
+    <div class="hero-ctas">
+      <a href="/dashboard" class="btn-primary">⚡ Open Dashboard</a>
+      <a href="/about" class="btn-outline">Learn More →</a>
+    </div>
+    <div class="stats-bar animate-in">
+      <div class="stat-item">
+        <span class="stat-num">24h</span>
+        <span class="stat-label">Forecast Horizon</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">TFT</span>
+        <span class="stat-label">Deep Learning Architecture</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">93%</span>
+        <span class="stat-label">Average Confidence Score</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="padding: 100px 0;">
+  <div class="container">
+    <p class="section-tag animate-in">How It Works</p>
+    <h2 class="section-title animate-in">From Raw Signals to Grid Intelligence</h2>
+    <p class="section-sub animate-in">Our system ingests real-time traffic patterns and weather forecasts, feeding them into a Temporal Fusion Transformer that learns complex temporal dependencies across charging stations.</p>
+    <div class="features-grid" style="margin-top: 50px;">
+      <div class="glass-card animate-in">
+        <div class="feature-icon">🌦</div>
+        <div class="feature-title">Weather + Traffic Inputs</div>
+        <p class="feature-desc">Live weather API data (temperature, precipitation, cloud cover) combined with traffic density signals form our multivariate input feature set.</p>
+      </div>
+      <div class="glass-card animate-in">
+        <div class="feature-icon">🧠</div>
+        <div class="feature-title">TFT Deep Learning</div>
+        <p class="feature-desc">The Temporal Fusion Transformer processes static metadata, known future inputs, and past observations using multi-head attention and gating mechanisms.</p>
+      </div>
+      <div class="glass-card animate-in">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">24-Hour Load Forecast</div>
+        <p class="feature-desc">Output is a quantile forecast of electrical load (kWh) per charging hub across a 24-hour horizon, enabling proactive grid balancing.</p>
+      </div>
+      <div class="glass-card animate-in">
+        <div class="feature-icon">🔔</div>
+        <div class="feature-title">Smart Alerts</div>
+        <p class="feature-desc">When predicted load exceeds thresholds, the system flags it as High or Critical — allowing grid operators to pre-emptively redistribute power.</p>
+      </div>
+      <div class="glass-card animate-in">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Live Dashboard</div>
+        <p class="feature-desc">Interactive real-time dashboard with predicted vs actual load charts, peak-load timing indicators, and confidence metrics.</p>
+      </div>
+      <div class="glass-card animate-in">
+        <div class="feature-icon">🔌</div>
+        <div class="feature-title">Multi-Hub Support</div>
+        <p class="feature-desc">Designed for scalable deployment across multiple EV charging hubs, with per-hub model fine-tuning and location-aware features.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM STATEMENT -->
+<section style="background: linear-gradient(135deg, rgba(0,245,255,0.04), rgba(57,255,20,0.02)); border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); padding: 80px 0;">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+      <div>
+        <p class="section-tag animate-in">The Problem</p>
+        <h2 class="section-title animate-in">EV Growth Is Straining Power Grids</h2>
+        <p class="section-sub animate-in" style="max-width:100%;">As electric vehicle adoption skyrockets, charging stations create unpredictable, high-magnitude spikes in electrical demand. Without advance warning, grid operators cannot pre-position reserves — leading to overloads, brownouts, and costly peak tariffs.</p>
+        <p class="section-sub animate-in" style="max-width:100%; margin-top:16px;">GridSense solves this by providing 24-hour ahead load forecasts with high accuracy, giving operators the window they need to act.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="glass-card animate-in" style="border-left: 3px solid #ff5555;">
+          <strong style="color:#ff5555;">⚠ Grid Overload Risk</strong>
+          <p class="feature-desc" style="margin-top:8px;">Unplanned EV charging surges can exceed local transformer capacity, causing equipment damage and outages.</p>
+        </div>
+        <div class="glass-card animate-in" style="border-left: 3px solid #ffaa00;">
+          <strong style="color:#ffaa00;">📈 Unpredictable Demand</strong>
+          <p class="feature-desc" style="margin-top:8px;">Traffic events, weather, and seasonal variation create complex, hard-to-model demand patterns.</p>
+        </div>
+        <div class="glass-card animate-in" style="border-left: 3px solid var(--green);">
+          <strong style="color:var(--green);">✓ GridSense Solution</strong>
+          <p class="feature-desc" style="margin-top:8px;">TFT-based 24h forecasting provides the advance notice needed for smart load balancing and cost reduction.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section style="text-align:center; padding: 100px 0;">
+  <div class="container">
+    <h2 class="section-title animate-in gradient-text">Ready to Forecast the Grid?</h2>
+    <p class="section-sub animate-in" style="margin: 16px auto 40px;">Enter your hub parameters and get a 24-hour electrical load forecast instantly.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="/predict" class="btn-primary animate-in">🔮 Run a Prediction</a>
+      <a href="/dashboard" class="btn-outline animate-in">📊 View Dashboard</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GridSense — {% block title %}EV Grid Forecasting{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Syne:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <a href="/" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <polygon points="14,2 18,12 28,12 20,18 23,28 14,22 5,28 8,18 0,12 10,12" fill="none" stroke="#00F5FF" stroke-width="1.5"/>
+      <polygon points="14,7 16,13 22,13 17,17 19,23 14,19 9,23 11,17 6,13 12,13" fill="#00F5FF" opacity="0.4"/>
+    </svg>
+    <span class="logo-text">Grid<span class="accent">Sense</span></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="/" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Home</a>
+    <a href="/about" class="nav-link {% if request.endpoint == 'about' %}active{% endif %}">About</a>
+    <a href="/dashboard" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
+    <a href="/predict" class="nav-link {% if request.endpoint == 'predict' %}active{% endif %}">Predict</a>
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+      <span class="theme-icon">☀</span>
+    </button>
+  </div>
+  <button class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- PAGE CONTENT -->
+<main class="page-main">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+        <polygon points="14,2 18,12 28,12 20,18 23,28 14,22 5,28 8,18 0,12 10,12" fill="none" stroke="#00F5FF" stroke-width="1.5"/>
+        <polygon points="14,7 16,13 22,13 17,17 19,23 14,19 9,23 11,17 6,13 12,13" fill="#00F5FF" opacity="0.5"/>
+      </svg>
+      <span><strong>GridSense</strong> — Charging Station Grid-Load Forecasting</span>
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/predict">Predict</a>
+    </div>
+    <p class="footer-copy">© 2026 GridSense Team · Powered by Temporal Fusion Transformer · Category 3: Predictive Maintenance & Intelligent Control</p>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
