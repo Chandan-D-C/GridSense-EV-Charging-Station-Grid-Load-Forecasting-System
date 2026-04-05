@@ -78,6 +78,9 @@ GridSense serves its own internal API to actively manage forecasting requests wi
 
 ---
 <h2><a class="anchor" id="dashboard--design"></a>Dashboard & Design</h2>
+<img width="1887" height="896" alt="Screenshot 2026-04-05 215123" src="https://github.com/user-attachments/assets/eb720eb7-16b3-43fe-8d96-97c294b968b4" />
+<img width="1913" height="901" alt="Screenshot 2026-04-05 215351" src="https://github.com/user-attachments/assets/591e70f2-2f08-4985-92c2-47290996ac9b" />
+
 
 The application features a sleek dark neon aesthetic:
 - **Color Palettes**: Electric cyan (`#00F5FF`), volt green (`#39FF14`), and deep navy (`#0A0E27`).
